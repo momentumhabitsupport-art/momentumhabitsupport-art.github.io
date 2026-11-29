@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A challenge for you – Momentum</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="tag" id="from">A friend challenged you</p>
+    <h1 id="title">Join the challenge</h1>
+    <p class="lead" id="detail">Track it together in Momentum.</p>
+    <a class="button" id="open" href="https://play.google.com/store/apps/details?id=com.momentumhabits.app">Open in Momentum</a>
+    <p class="foot">Don't have the app? <a href="https://play.google.com/store/apps/details?id=com.momentumhabits.app">Get it on Google Play</a></p>
+  </header>
+  <footer class="foot"><p><a href="./">About Momentum</a> · <a href="privacy.html">Privacy policy</a></p></footer>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var from = q.get('f'), title = q.get('t'), habit = q.get('h');
+  var kind = q.get('k'), n = Number(q.get('n')) || 0, d = Number(q.get('d')) || 0;
+  if (from) document.getElementById('from').textContent = from + ' challenged you';
+  if (title) document.getElementById('title').textContent = title;
+  var goal = kind === '0' ? 'Keep a ' + n + '-day streak' : kind === '2' ? 'Do it on ' + n + ' days' : 'Reach ' + n + ' in total';
+  var parts = [goal + (habit ? ' of ' + habit : '')];
+  if (d) parts.push('within ' + d + ' days');
+  if (title || habit) document.getElementById('detail').textContent = parts.join(' ') + '.';
+  if (/Android/i.test(navigator.userAgent) && location.search) {
+    var store = 'https://play.google.com/store/apps/details?id=com.momentumhabits.app';
+    document.getElementById('open').href = 'intent://' + location.host + location.pathname + location.search +
+      '#Intent;scheme=https;package=com.momentumhabits.app;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  }
+</script>
+</body>
+</html>
